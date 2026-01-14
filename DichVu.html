@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dịch vụ - MediCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Sử dụng toàn bộ CSS từ trang chủ và thêm phần dưới đây */
+        
+        /* Services Specific */
+        .services-hero {
+            background: linear-gradient(rgba(42, 157, 143, 0.9), rgba(42, 157, 143, 0.8)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .services-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .services-hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+
+        /* Service Categories */
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 10px 25px;
+            border: 2px solid var(--primary-color);
+            background: white;
+            color: var(--primary-color);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Service Cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid #eee;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .service-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .service-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .service-price .unit {
+            font-size: 14px;
+            color: var(--gray-color);
+        }
+
+        .service-features {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .service-features li {
+            margin-bottom: 8px;
+            color: var(--gray-color);
+            list-style-type: disc;
+        }
+
+        .service-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+            color: var(--gray-color);
+        }
+
+        /* Price Packages */
+        .price-packages {
+            background-color: var(--light-gray);
+            padding: 60px 0;
+            margin: 60px 0;
+        }
+
+        .package-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .package-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .package-card.popular {
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(42, 157, 143, 0.2);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .package-price {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 20px 0;
+        }
+
+        .package-price .period {
+            font-size: 16px;
+            color: var(--gray-color);
+        }
+
+        .package-features {
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .package-features li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .package-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        /* Process Steps */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background-color: var(--light-gray);
+            padding: 60px 0;
+            margin: 60px 0;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .faq-question:hover {
+            background-color: #f8f9fa;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+
+        .faq-toggle {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        /* Booking CTA */
+        .booking-cta {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: var(--border-radius);
+            margin: 60px 0;
+        }
+
+        /* Equipment Showcase */
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .equipment-card {
+            text-align: center;
+        }
+
+        .equipment-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(42, 157, 143, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+            color: var(--primary-color);
+        }
+
+        /* Insurance Info */
+        .insurance-info {
+            background-color: #e8f4f8;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-top: 40px;
+        }
+
+        .insurance-logos {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .insurance-logo {
+            width: 100px;
+            height: 60px;
+            background-color: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            padding: 10px;
+        }
+
+        /* Service Comparison */
+        .comparison-table {
+            overflow-x: auto;
+            margin-top: 40px;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .comparison-table .check {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .comparison-table .cross {
+            color: var(--danger-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediCare</span>
+            </div>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="services.html" class="active">Dịch vụ</a></li>
+                    <li><a href="doctors.html">Bác sĩ</a></li>
+                    <li><a href="appointments.html">Lịch hẹn</a></li>
+                    <li><a href="about.html">Giới thiệu</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline">Đăng nhập</a>
+                <a href="register.html" class="btn">Đăng ký</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Services Hero -->
+    <section class="services-hero">
+        <div class="container">
+            <h1>Dịch Vụ Y Tế Chất Lượng Cao</h1>
+            <p>Khám chữa bệnh toàn diện với đội ngũ chuyên gia hàng đầu và trang thiết bị hiện đại</p>
+            <a href="#booking" class="btn" style="background-color: white; color: var(--primary-color);">Đặt lịch ngay</a>
+        </div>
+    </section>
+
+    <!-- Service Categories -->
+    <div class="container">
+        <div class="category-filter">
+            <button class="category-btn active" data-category="all">Tất cả</button>
+            <button class="category-btn" data-category="examination">Khám tổng quát</button>
+            <button class="category-btn" data-category="specialist">Chuyên khoa</button>
+            <button class="category-btn" data-category="diagnostic">Chẩn đoán</button>
+            <button class="category-btn" data-category="dental">Nha khoa</button>
+            <button class="category-btn" data-category="aesthetic">Thẩm mỹ</button>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="services-grid">
+            <!-- Service 1: General Checkup -->
+            <div class="service-card" data-category="examination">
+                <div class="service-image" style="background-image: url('https://benhvienbacha.vn/wp-content/uploads/2022/12/chi-phi-kham-suc-khoe-tong-quat-dia-chi-kham-uy-tin.jpg')">
+                    <span class="service-category">Khám tổng quát</span>
+                </div>
+                <div class="service-content">
+                    <div class="service-header">
+                        <h3>Khám Sức Khỏe Tổng Quát</h3>
+                        <div class="service-price">1.200.000<span class="unit">đ</span></div>
+                    </div>
+                    <p>Kiểm tra toàn diện sức khỏe với các xét nghiệm cơ bản, tư vấn sức khỏe từ bác sĩ chuyên khoa.</p>
+                    <ul class="service-features">
+                        <li>Khám lâm sàng tổng quát</li>
+                        <li>Xét nghiệm máu 18 thông số</li>
+                        <li>Xét nghiệm nước tiểu</li>
+                        <li>Điện tâm đồ</li>
+                        <li>Siêu âm bụng tổng quát</li>
+                    </ul>
+                    <div class="service-meta">
+                        <span><i class="fas fa-clock"></i> 2-3 giờ</span>
+                        <span><i class="fas fa-user-md"></i> BS. Nội tổng quát</span>
+                    </div>
+                    <button class="btn" style="width: 100%; margin-top: 15px;" onclick="bookService('Khám Sức Khỏe Tổng Quát')">Đặt lịch</button>
+                </div>
+            </div>
+
+            <!-- Service 2: Cardiology -->
+            <div class="service-card" data-category="specialist diagnostic">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')">
+                    <span class="service-category">Tim mạch</span>
+                </div>
+                <div class="service-content">
+                    <div class="service-header">
+                        <h3>Khám Tim Mạch Chuyên Sâu</h3>
+                        <div class="service-price">850.000<span class="unit">đ</span></div>
+                    </div>
+                    <p>Chẩn đoán và tư vấn các bệnh lý tim mạch với bác sĩ chuyên khoa và thiết bị hiện đại.</p>
+                    <ul class="service-features">
+                        <li>Khám chuyên khoa Tim mạch</li>
+                        <li>Siêu âm tim màu Doppler</li>
+                        <li>Điện tâm đồ gắng sức</li>
+                        <li>Theo dõi huyết áp 24h</li>
+                        <li>Tư vấn điều trị chuyên sâu</li>
+                    </ul>
+                    <div class="service-meta">
+                        <span><i class="fas fa-clock"></i> 1.5-2 giờ</span>
+                        <span><i class="fas fa-user-md"></i> BS. Tim mạch</span>
+                    </div>
+                    <button class="btn" style="width: 100%; margin-top: 15px;" onclick="bookService('Khám Tim Mạch Chuyên Sâu')">Đặt lịch</button>
+                </div>
+            </div>
+
+            <!-- Service 3: Dental -->
+            <div class="service-card" data-category="dental">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')">
+                    <span class="service-category">Nha khoa</span>
+                </div>
+                <div class="service-content">
+                    <div class="service-header">
+                        <h3>Khám & Chăm Sóc Răng Miệng</h3>
+                        <div class="service-price">500.000<span class="unit">đ</span></div>
+                    </div>
+                    <p>Kiểm tra toàn diện răng miệng, điều trị các bệnh lý và tư vấn chăm sóc răng miệng đúng cách.</p>
+                    <ul class="service-features">
+                        <li>Khám răng tổng quát</li>
+                        <li>Chụp X-quang toàn cảnh</li>
+                        <li>Cạo vôi răng công nghệ siêu âm</li>
+                        <li>Đánh bóng và bôi fluor</li>
+                        <li>Tư vấn vệ sinh răng miệng</li>
+                    </ul>
+                    <div class="service-meta">
+                        <span><i class="fas fa-clock"></i> 1-1.5 giờ</span>
+                        <span><i class="fas fa-user-md"></i> BS. Răng hàm mặt</span>
+                    </div>
+                    <button class="btn" style="width: 100%; margin-top: 15px;" onclick="bookService('Khám & Chăm Sóc Răng Miệng')">Đặt lịch</button>
+                </div>
+            </div>
+
+            <!-- Service 4: Dermatology -->
+            <div class="service-card" data-category="specialist aesthetic">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')">
+                    <span class="service-category">Da liễu</span>
+                </div>
+                <div class="service-content">
+                    <div class="service-header">
+                        <h3>Khám Da Liễu & Thẩm Mỹ</h3>
+                        <div class="service-price">750.000<span class="unit">đ</span></div>
+                    </div>
+                    <p>Chẩn đoán và điều trị các bệnh về da, tư vấn chăm sóc da và các phương pháp thẩm mỹ an toàn.</p>
+                    <ul class="service-features">
+                        <li>Khám chuyên khoa Da liễu</li>
+                        <li>Soi da bằng máy công nghệ cao</li>
+                        <li>Tư vấn điều trị mụn, nám, tàn nhang</li>
+                        <li>Chiếu ánh sáng sinh học</li>
+                        <li>Tư vấn chăm sóc da chuyên sâu</li>
+                    </ul>
+                    <div class="service-meta">
+                        <span><i class="fas fa-clock"></i> 1-1.5 giờ</span>
+                        <span><i class="fas fa-user-md"></i> BS. Da liễu</span>
+                    </div>
+                    <button class="btn" style="width: 100%; margin-top: 15px;" onclick="bookService('Khám Da Liễu & Thẩm Mỹ')">Đặt lịch</button>
+                </div>
+            </div>
+
+            <!-- Service 5: Lab Test -->
+            <div class="service-card" data-category="diagnostic">
+                <div class="service-image" style="background-image: url('https://mednovanhatrang.vn/wp-content/uploads/2025/08/goi-xet-nghiem-tong-quat-nang-cao-nha-trang-1.jpg')">
+                    <span class="service-category">Xét nghiệm</span>
+                </div>
+                <div class="service-content">
+                    <div class="service-header">
+                        <h3>Gói Xét Nghiệm Nâng Cao</h3>
+                        <div class="service-price">2.500.000<span class="unit">đ</span></div>
+                    </div>
+                    <p>Gói xét nghiệm toàn diện với 52 chỉ số, phát hiện sớm các nguy cơ bệnh tật và đánh giá sức khỏe.</p>
+                    <ul class="service-features">
+                        <li>Xét nghiệm máu 52 chỉ số</li>
+                        <li>Xét nghiệm chức năng gan, thận</li>
+                        <li>Xét nghiệm hormone</li>
+                        <li>Xét nghiệm ung thư sớm</li>
+                        <li>Bảng đánh giá chi tiết từ bác sĩ</li>
+                    </ul>
+                    <div class="service-meta">
+                        <span><i class="fas fa-clock"></i> Kết quả trong 24h</span>
+                        <span><i class="fas fa-flask"></i> 52 chỉ số</span>
+                    </div>
+                    <button class="btn" style="width: 100%; margin-top: 15px;" onclick="bookService('Gói Xét Nghiệm Nâng Cao')">Đặt lịch</button>
+                </div>
+            </div>
+
+            <!-- Service 6: Pediatric -->
+            <div class="service-card" data-category="specialist">
+                <div class="service-image" style="background-image: url('https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')">
+                    <span class="service-category">Nhi khoa</span>
+                </div>
+                <div class="service-content">
+                    <div class="service-header">
+                        <h3>Khám Nhi Tổng Quát</h3>
+                        <div class="service-price">600.000<span class="unit">đ</span></div>
+                    </div>
+                    <p>Khám sức khỏe toàn diện cho trẻ em từ 0-15 tuổi, đánh giá sự phát triển và tư vấn dinh dưỡng.</p>
+                    <ul class="service-features">
+                        <li>Khám tổng quát nhi khoa</li>
+                        <li>Đánh giá phát triển thể chất</li>
+                        <li>Tư vấn dinh dưỡng chuyên sâu</li>
+                        <li>Tiêm chủng theo lịch</li>
+                        <li>Hướng dẫn chăm sóc trẻ</li>
+                    </ul>
+                    <div class="service-meta">
+                        <span><i class="fas fa-clock"></i> 1-1.5 giờ</span>
+                        <span><i class="fas fa-user-md"></i> BS. Nhi khoa</span>
+                    </div>
+                    <button class="btn" style="width: 100%; margin-top: 15px;" onclick="bookService('Khám Nhi Tổng Quát')">Đặt lịch</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Process Steps -->
+        <div class="section-title">
+            <h2>Quy Trình Khám Bệnh</h2>
+            <p>4 bước đơn giản để nhận dịch vụ chăm sóc sức khỏe tốt nhất</p>
+        </div>
+        
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h3>Đặt lịch hẹn</h3>
+                <p>Chọn dịch vụ và thời gian phù hợp qua website hoặc ứng dụng di động</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h3>Khám & Chẩn đoán</h3>
+                <p>Đến khám đúng hẹn, được bác sĩ chuyên khoa thăm khám và chẩn đoán</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h3>Điều trị & Tư vấn</h3>
+                <p>Nhận phác đồ điều trị phù hợp và tư vấn chi tiết từ chuyên gia</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h3>Theo dõi & Chăm sóc</h3>
+                <p>Được theo dõi sau điều trị và chăm sóc sức khỏe định kỳ</p>
+            </div>
+        </div>
+
+        <!-- Price Packages -->
+        <section class="price-packages">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Gói Khám Sức Khỏe</h2>
+                    <p>Lựa chọn gói khám phù hợp với nhu cầu và ngân sách của bạn</p>
+                </div>
+                
+                <div class="package-cards">
+                    <div class="package-card">
+                        <h3>Cơ Bản</h3>
+                        <div class="package-price">800.000<span class="period">đ/lần</span></div>
+                        <ul class="package-features">
+                            <li>Khám lâm sàng tổng quát</li>
+                            <li>Xét nghiệm máu cơ bản</li>
+                            <li>Điện tâm đồ</li>
+                            <li>Kết luận sức khỏe</li>
+                        </ul>
+                        <button class="btn btn-outline" style="width: 100%;">Chọn gói</button>
+                    </div>
+                    
+                    <div class="package-card popular">
+                        <div class="popular-badge">Phổ biến nhất</div>
+                        <h3>Nâng Cao</h3>
+                        <div class="package-price">1.500.000<span class="period">đ/lần</span></div>
+                        <ul class="package-features">
+                            <li>Tất cả dịch vụ gói Cơ bản</li>
+                            <li>Xét nghiệm máu 32 chỉ số</li>
+                            <li>Siêu âm ổ bụng</li>
+                            <li>X-quang tim phổi</li>
+                            <li>Tư vấn dinh dưỡng</li>
+                        </ul>
+                        <button class="btn" style="width: 100%;">Chọn gói</button>
+                    </div>
+                    
+                    <div class="package-card">
+                        <h3>Toàn Diện</h3>
+                        <div class="package-price">3.000.000<span class="period">đ/lần</span></div>
+                        <ul class="package-features">
+                            <li>Tất cả dịch vụ gói Nâng cao</li>
+                            <li>Xét nghiệm máu 52 chỉ số</li>
+                            <li>Nội soi dạ dày/đại tràng</li>
+                            <li>Tầm soát ung thư sớm</li>
+                            <li>Tư vấn chuyên sâu 1-1</li>
+                        </ul>
+                        <button class="btn btn-outline" style="width: 100%;">Chọn gói</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Câu Hỏi Thường Gặp</h2>
+                    <p>Giải đáp các thắc mắc về dịch vụ và quy trình khám chữa bệnh</p>
+                </div>
+                
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Làm thế nào để đặt lịch khám?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Bạn có thể đặt lịch khám trực tuyến qua website hoặc ứng dụng MediCare. Chọn dịch vụ, bác sĩ và thời gian phù hợp, sau đó điền thông tin cá nhân. Bạn sẽ nhận được SMS/email xác nhận lịch hẹn.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Thời gian chờ kết quả xét nghiệm là bao lâu?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Thời gian chờ kết quả xét nghiệm tùy thuộc vào loại xét nghiệm: Xét nghiệm cơ bản (1-2 giờ), Xét nghiệm chuyên sâu (4-6 giờ), Xét nghiệm đặc biệt (24-48 giờ). Kết quả sẽ được gửi qua email hoặc có thể xem trực tiếp trên tài khoản cá nhân.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Có chấp nhận thanh toán bằng bảo hiểm y tế?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Chúng tôi chấp nhận thanh toán bằng thẻ BHYT cho các dịch vụ trong danh mục được BHYT chi trả. Vui lòng mang theo thẻ BHYT và CMND/CCCD khi đến khám để được hưởng quyền lợi bảo hiểm.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Tôi có thể hủy hoặc đổi lịch hẹn không?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Có, bạn có thể hủy hoặc đổi lịch hẹn miễn phí trước 24 giờ so với giờ hẹn. Sau thời gian này, có thể áp dụng phí hủy lịch. Việc hủy/đổi lịch có thể thực hiện trên website hoặc gọi đến tổng đài (028) 1234 5678.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Equipment Showcase -->
+        <div class="section-title">
+            <h2>Trang Thiết Bị Hiện Đại</h2>
+            <p>Đầu tư hệ thống máy móc tiên tiến để chẩn đoán chính xác và điều trị hiệu quả</p>
+        </div>
+        
+        <div class="equipment-grid">
+            <div class="equipment-card">
+                <div class="equipment-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h4>Máy Siêu Âm Tim 4D</h4>
+                <p>Công nghệ siêu âm tim tiên tiến nhất, cho hình ảnh 4 chiều rõ nét</p>
+            </div>
+            
+            <div class="equipment-card">
+                <div class="equipment-icon">
+                    <i class="fas fa-magnet"></i>
+                </div>
+                <h4>MRI 3.0 Tesla</h4>
+                <p>Máy chụp cộng hưởng từ thế hệ mới, độ phân giải cao</p>
+            </div>
+            
+            <div class="equipment-card">
+                <div class="equipment-icon">
+                    <i class="fas fa-x-ray"></i>
+                </div>
+                <h4>CT-Scan 128 lát cắt</h4>
+                <p>Chụp cắt lớp vi tính tốc độ cao, phát hiện bệnh lý chính xác</p>
+            </div>
+            
+            <div class="equipment-card">
+                <div class="equipment-icon">
+                    <i class="fas fa-microscope"></i>
+                </div>
+                <h4>Hệ Thống Xét Nghiệm Tự Động</h4>
+                <p>Phòng xét nghiệm đạt chuẩn ISO, cho kết quả nhanh chóng, chính xác</p>
+            </div>
+        </div>
+
+        <!-- Booking CTA -->
+        <div class="booking-cta" id="booking">
+            <div class="container">
+                <h2>Sẵn Sàng Chăm Sóc Sức Khỏe Của Bạn?</h2>
+                <p>Đặt lịch ngay hôm nay để nhận ưu đãi đặc biệt và trải nghiệm dịch vụ tốt nhất</p>
+                <div style="display: flex; gap: 20px; justify-content: center; margin-top: 30px; flex-wrap: wrap;">
+                    <a href="index.html#booking" class="btn" style="background-color: white; color: var(--primary-color);">Đặt lịch ngay</a>
+                    <a href="tel:02812345678" class="btn btn-outline" style="border-color: white; color: white;">Gọi tư vấn: (028) 1234 5678</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MediCare Clinic</h3>
+                    <p>Phòng khám đa khoa chất lượng cao với đội ngũ bác sĩ chuyên môn giỏi, trang thiết bị hiện đại.</p>
+                    <div class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Quận 1, TP.HCM</li>
+                        <li><i class="fas fa-phone"></i> (028) 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@medicare.com</li>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Dịch Vụ</h3>
+                    <ul>
+                        <li><a href="#general">Khám tổng quát</a></li>
+                        <li><a href="#specialist">Chuyên khoa</a></li>
+                        <li><a href="#diagnostic">Chẩn đoán hình ảnh</a></li>
+                        <li><a href="#dental">Nha khoa</a></li>
+                        <li><a href="#aesthetic">Thẩm mỹ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liên Kết</h3>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="services.html">Dịch vụ</a></li>
+                        <li><a href="doctors.html">Bác sĩ</a></li>
+                        <li><a href="appointments.html">Lịch hẹn</a></li>
+                        <li><a href="about.html">Giới thiệu</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 MediCare Clinic. Tất cả các quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+
+        // Category filter
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                const serviceCards = document.querySelectorAll('.service-card');
+                
+                serviceCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category').includes(category)) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Book service function
+        function bookService(serviceName) {
+            if (confirm(`Bạn muốn đặt lịch cho dịch vụ: ${serviceName}?`)) {
+                // Redirect to booking page or open booking modal
+                window.location.href = 'index.html#booking';
+                // In real app, would pre-fill the service name in booking form
+            }
+        }
+
+        // FAQ functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const faqItem = this.parentElement;
+                faqItem.classList.toggle('active');
+            });
+        });
+
+        // Package selection
+        document.querySelectorAll('.package-card .btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const packageName = this.parentElement.querySelector('h3').textContent;
+                alert(`Bạn đã chọn gói: ${packageName}. Chuyển đến trang đặt lịch...`);
+                window.location.href = 'index.html#booking';
+            });
+        });
+
+        // Service card animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

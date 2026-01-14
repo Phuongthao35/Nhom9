@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Đặt Lịch Khám Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap">
+    <style>
+        :root {
+            --primary-color: #2a9d8f;
+            --primary-dark: #21867a;
+            --secondary-color: #e76f51;
+            --light-color: #f8f9fa;
+            --dark-color: #264653;
+            --gray-color: #6c757d;
+            --light-gray: #e9ecef;
+            --success-color: #2a9d8f;
+            --warning-color: #e9c46a;
+            --danger-color: #e76f51;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 10px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--dark-color);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #d45c3f;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        nav a.active {
+            color: var(--primary-color);
+        }
+
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background-color: white;
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius);
+            width: 200px;
+            padding: 10px 0;
+            display: none;
+            z-index: 100;
+        }
+
+        .user-menu:hover .user-dropdown {
+            display: block;
+        }
+
+        .user-dropdown a {
+            display: block;
+            padding: 10px 20px;
+            transition: var(--transition);
+        }
+
+        .user-dropdown a:hover {
+            background-color: var(--light-gray);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(42, 157, 143, 0.9), rgba(42, 157, 143, 0.8)), url('https://images.unsplash.com/photo-1516549655669-df6654e435de?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        /* Features Section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: rgba(42, 157, 143, 0.1);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        /* Doctors Section */
+        .doctors {
+            background-color: var(--light-gray);
+        }
+
+        .doctor-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .doctor-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .doctor-img {
+            height: 200px;
+            background-color: #ddd;
+            background-image: url('https://taimuihongsg.com/wp-content/uploads/2023/10/BS-TRUONG-CONG-TRANG-KHOA-CHAN-DOAN-HINH-ANH_taimuihongsg.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .doctor-info {
+            padding: 20px;
+        }
+
+        .doctor-info h3 {
+            margin-bottom: 5px;
+        }
+
+        .doctor-specialty {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .doctor-rating {
+            color: var(--warning-color);
+            margin-bottom: 15px;
+        }
+
+        /* Booking Section */
+        .booking-section {
+            background-color: white;
+        }
+
+        .booking-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .booking-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .booking-form h3 {
+            margin-bottom: 25px;
+            color: var(--dark-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .booking-steps {
+            padding-left: 20px;
+        }
+
+        .step {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                display: none;
+                z-index: 999;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <span>MediCare</span>
+            </div>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="TrangChu.html" class="active">Trang chủ</a></li>
+                    <li><a href="DichVu.html">Dịch vụ</a></li>
+                    <li><a href="BacSi.html">Bác sĩ</a></li>
+                    <li><a href="#booking">Đặt lịch</a></li>
+                    <li><a href="#about">Giới thiệu</a></li>
+                    <li><a href="HoSoCaNhan.html">Hồ sơ</a></li>
+                    <li><a href="#contact">Liên hệ</a></li>
+                </ul>
+            </nav>
+            
+            <div class="auth-buttons">
+                <div class="user-menu">
+                    <div class="user-avatar">NT</div>
+                    <span>Nguyễn Tuấn</span>
+                    <div class="user-dropdown">
+                        <a href="#"><i class="fas fa-calendar-alt"></i> Lịch hẹn của tôi</a>
+                        <a href="#"><i class="fas fa-user"></i> Tài khoản</a>
+                        <a href="#"><i class="fas fa-cog"></i> Cài đặt</a>
+                        <a href="#"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Chăm Sóc Sức Khỏe Của Bạn Một Cách Dễ Dàng</h1>
+            <p>Đặt lịch khám trực tuyến với các bác sĩ chuyên khoa hàng đầu. Tiết kiệm thời gian, nhận dịch vụ chăm sóc tốt nhất.</p>
+            <div class="hero-buttons">
+                <a href="#booking" class="btn">Đặt lịch ngay</a>
+                <a href="#doctors" class="btn btn-outline">Tìm bác sĩ</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dịch Vụ Của Chúng Tôi</h2>
+                <p>Chúng tôi cung cấp các dịch vụ y tế chất lượng cao với công nghệ hiện đại</p>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Đặt lịch trực tuyến</h3>
+                    <p>Đặt lịch khám dễ dàng qua website hoặc ứng dụng di động, lựa chọn thời gian phù hợp với bạn.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Bác sĩ chuyên khoa</h3>
+                    <p>Đội ngũ bác sĩ có chuyên môn cao, nhiều năm kinh nghiệm trong lĩnh vực y tế.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Tiết kiệm thời gian</h3>
+                    <p>Không cần chờ đợi, đến đúng giờ hẹn và được phục vụ ngay lập tức.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <h3>Hồ sơ điện tử</h3>
+                    <p>Lưu trữ hồ sơ bệnh án điện tử an toàn, truy cập dễ dàng mọi lúc mọi nơi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="section doctors" id="doctors">
+        <div class="container">
+            <div class="section-title">
+                <h2>Đội Ngũ Bác Sĩ</h2>
+                <p>Gặp gỡ đội ngũ bác sĩ chuyên nghiệp và tận tâm của chúng tôi</p>
+            </div>
+            
+            <div class="doctor-cards">
+                <div class="doctor-card" onclick="showDoctorDetail('dr-le-van-a')">
+                    <div class="doctor-img" style="background-image: url('https://taimuihongsg.com/wp-content/uploads/2023/10/BS-TRUONG-CONG-TRANG-KHOA-CHAN-DOAN-HINH-ANH_taimuihongsg.jpg')"></div>
+                    <div class="doctor-info">
+                        <h3>BS. Lê Văn Hiếu</h3>
+                        <div class="doctor-specialty">Tim mạch</div>
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.5 (120 đánh giá)</span>
+                        </div>
+                        <p>Chuyên gia tim mạch với 15 năm kinh nghiệm, từng công tác tại Bệnh viện Chợ Rẫy.</p>
+                    </div>
+                </div>
+                
+                <div class="doctor-card" onclick="showDoctorDetail('dr-tran-thi-b')">
+                    <div class="doctor-img" style="background-image: url('https://studiochupanhdep.com/Upload/Images/Album/anh-bac-sy-01.jpg')"></div>
+                    <div class="doctor-info">
+                        <h3>BS. Trần Thị Bích</h3>
+                        <div class="doctor-specialty">Nhi khoa</div>
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>5.0 (95 đánh giá)</span>
+                        </div>
+                        <p>Bác sĩ nhi khoa với 12 năm kinh nghiệm, chuyên khám và điều trị bệnh trẻ em.</p>
+                    </div>
+                </div>
+                
+                <div class="doctor-card" onclick="showDoctorDetail('dr-nguyen-van-c')">
+                    <div class="doctor-img" style="background-image: url('https://hthaostudio.com/wp-content/uploads/2022/03/Anh-bac-si-nam-7-min.jpg.webp')"></div>
+                    <div class="doctor-info">
+                        <h3>BS. Nguyễn Văn Nam</h3>
+                        <div class="doctor-specialty">Răng hàm mặt</div>
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>4.0 (87 đánh giá)</span>
+                        </div>
+                        <p>Bác sĩ chuyên khoa Răng hàm mặt với 10 năm kinh nghiệm, tốt nghiệp Đại học Y Hà Nội.</p>
+                    </div>
+                </div>
+                
+                <div class="doctor-card" onclick="showDoctorDetail('dr-pham-thi-d')">
+                    <div class="doctor-img" style="background-image: url('https://hthaostudio.com/wp-content/uploads/2022/08/Anh-profile-bac-si-min.jpg')"></div>
+                    <div class="doctor-info">
+                        <h3>BS. Phạm Thị Nga</h3>
+                        <div class="doctor-specialty">Da liễu</div>
+                        <div class="doctor-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>4.5 (76 đánh giá)</span>
+                        </div>
+                        <p>Chuyên gia da liễu thẩm mỹ với 8 năm kinh nghiệm, từng đào tạo tại Hàn Quốc.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#" class="btn btn-outline">Xem tất cả bác sĩ</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="section booking-section" id="booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>Đặt Lịch Khám</h2>
+                <p>Điền thông tin để đặt lịch khám với bác sĩ chuyên khoa</p>
+            </div>
+            
+            <div class="booking-container">
+                <div class="booking-form">
+                    <h3>Thông tin đặt lịch</h3>
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="fullName">Họ và tên *</label>
+                            <input type="text" id="fullName" class="form-control" placeholder="Nhập họ và tên" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Số điện thoại *</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="Nhập số điện thoại" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="Nhập email (nếu có)">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="doctor">Chọn bác sĩ *</label>
+                            <select id="doctor" class="form-control" required>
+                                <option value="">-- Chọn bác sĩ --</option>
+                                <option value="dr-le-van-a">BS. Lê Văn Hiếu - Tim mạch</option>
+                                <option value="dr-tran-thi-b">BS. Trần Thị Bích - Nhi khoa</option>
+                                <option value="dr-nguyen-van-c">BS. Nguyễn Văn Nam - Răng hàm mặt</option>
+                                <option value="dr-pham-thi-d">BS. Phạm Thị Nga - Da liễu</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="date">Ngày khám *</label>
+                            <input type="date" id="date" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="time">Giờ khám *</label>
+                            <select id="time" class="form-control" required>
+                                <option value="">-- Chọn giờ --</option>
+                                <option value="08:00">08:00 - 08:30</option>
+                                <option value="08:30">08:30 - 09:00</option>
+                                <option value="09:00">09:00 - 09:30</option>
+                                <option value="09:30">09:30 - 10:00</option>
+                                <option value="10:00">10:00 - 10:30</option>
+                                <option value="14:00">14:00 - 14:30</option>
+                                <option value="14:30">14:30 - 15:00</option>
+                                <option value="15:00">15:00 - 15:30</option>
+                                <option value="15:30">15:30 - 16:00</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="symptoms">Triệu chứng / Lý do khám</label>
+                            <textarea id="symptoms" class="form-control" rows="3" placeholder="Mô tả triệu chứng hoặc lý do khám"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%;">Đặt lịch ngay</button>
+                    </form>
+                </div>
+                
+                <div class="booking-steps">
+                    <h3 style="margin-bottom: 30px;">Các bước đặt lịch</h3>
+                    
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Chọn bác sĩ và thời gian</h4>
+                            <p>Lựa chọn bác sĩ chuyên khoa và thời gian khám phù hợp với lịch trình của bạn.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Điền thông tin cá nhân</h4>
+                            <p>Cung cấp thông tin liên hệ để chúng tôi có thể xác nhận lịch hẹn với bạn.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Xác nhận lịch hẹn</h4>
+                            <p>Nhận tin nhắn SMS/email xác nhận lịch hẹn trước 24 giờ.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Đến khám đúng hẹn</h4>
+                            <p>Đến phòng khám đúng giờ hẹn, mang theo CMND/CCCD và thẻ BHYT (nếu có).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MediCare Clinic</h3>
+                    <p>Phòng khám đa khoa chất lượng cao với đội ngũ bác sĩ chuyên môn giỏi, trang thiết bị hiện đại.</p>
+                    <div class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Quận 1, TP.HCM</li>
+                        <li><i class="fas fa-phone"></i> (028) 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> info@medicare.com</li>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="TrangChu.html">Trang chủ</a></li>
+                        <li><a href="#doctors">Bác sĩ</a></li>
+                        <li><a href="#booking">Đặt lịch</a></li>
+                        <li><a href="#about">Giới thiệu</a></li>
+                        <li><a href="#contact">Liên hệ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Chuyên khoa</h3>
+                    <ul>
+                        <li><a href="#">Tim mạch</a></li>
+                        <li><a href="#">Nhi khoa</a></li>
+                        <li><a href="#">Răng hàm mặt</a></li>
+                        <li><a href="#">Da liễu</a></li>
+                        <li><a href="#">Nội khoa</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Giờ làm việc</h3>
+                    <ul>
+                        <li>Thứ 2 - Thứ 6: 7:30 - 17:00</li>
+                        <li>Thứ 7: 7:30 - 12:00</li>
+                        <li>Chủ nhật: Nghỉ</li>
+                        <li>Cấp cứu: 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 MediCare Clinic. Tất cả các quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Doctor Detail Modal -->
+    <div class="modal" id="doctorModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeDoctorModal()">&times;</span>
+            <div id="doctorDetailContent">
+                <!-- Nội dung chi tiết bác sĩ sẽ được thêm bằng JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeSuccessModal()">&times;</span>
+            <div style="text-align: center; padding: 30px 20px;">
+                <div style="width: 80px; height: 80px; background-color: #d4edda; color: #155724; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 36px;">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h3 style="margin-bottom: 15px;">Đặt lịch thành công!</h3>
+                <p id="successMessage">Chúng tôi đã ghi nhận thông tin đặt lịch của bạn. Bạn sẽ nhận được tin nhắn xác nhận qua điện thoại trong vòng 15 phút.</p>
+                <button class="btn" onclick="closeSuccessModal()" style="margin-top: 20px;">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+            });
+        });
+        
+        // Set minimum date for booking to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').min = today;
+        
+        // Set default date to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('date').value = tomorrow.toISOString().split('T')[0];
+        
+        // Booking form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const fullName = document.getElementById('fullName').value;
+            const doctor = document.getElementById('doctor').options[document.getElementById('doctor').selectedIndex].text;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').options[document.getElementById('time').selectedIndex].text;
+            
+            // Format date
+            const dateObj = new Date(date);
+            const formattedDate = dateObj.toLocaleDateString('vi-VN', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            // Set success message
+            document.getElementById('successMessage').innerHTML = `
+                Cảm ơn <strong>${fullName}</strong> đã đặt lịch khám.<br><br>
+                <strong>Thông tin lịch hẹn:</strong><br>
+                - Bác sĩ: ${doctor}<br>
+                - Ngày: ${formattedDate}<br>
+                - Giờ: ${time}<br><br>
+                Bạn sẽ nhận được tin nhắn xác nhận qua điện thoại trong vòng 15 phút.
+            `;
+            
+            // Show success modal
+            document.getElementById('successModal').style.display = 'flex';
+            
+            // Reset form
+            this.reset();
+            document.getElementById('date').value = tomorrow.toISOString().split('T')[0];
+        });
+        
+        // Doctor details
+        const doctorDetails = {
+            'dr-le-van-a': {
+                name: 'BS. Lê Văn Hiếu',
+                specialty: 'Tim mạch',
+                experience: '15 năm',
+                education: 'Tiến sĩ Y khoa, Đại học Y Hà Nội',
+                description: 'Chuyên gia tim mạch với 15 năm kinh nghiệm, từng công tác tại Bệnh viện Chợ Rẫy. Chuyên điều trị các bệnh lý về tim mạch, tăng huyết áp, suy tim, bệnh mạch vành.',
+                services: ['Khám tim mạch tổng quát', 'Siêu âm tim', 'Điện tâm đồ', 'Theo dõi huyết áp 24h'],
+                available: ['Thứ 2, 4, 6: Sáng', 'Thứ 3, 5: Chiều']
+            },
+            'dr-tran-thi-b': {
+                name: 'BS. Trần Thị Bích',
+                specialty: 'Nhi khoa',
+                experience: '12 năm',
+                education: 'Thạc sĩ Nhi khoa, Đại học Y Dược TP.HCM',
+                description: 'Bác sĩ nhi khoa với 12 năm kinh nghiệm, chuyên khám và điều trị bệnh trẻ em. Có kinh nghiệm làm việc tại Bệnh viện Nhi Đồng 1.',
+                services: ['Khám nhi tổng quát', 'Tiêm chủng', 'Tư vấn dinh dưỡng', 'Theo dõi phát triển'],
+                available: ['Thứ 2 - Thứ 6: Sáng', 'Thứ 7: Sáng']
+            },
+            'dr-nguyen-van-c': {
+                name: 'BS. Nguyễn Văn Nam',
+                specialty: 'Răng hàm mặt',
+                experience: '10 năm',
+                education: 'Bác sĩ Răng Hàm Mặt, Đại học Y Hà Nội',
+                description: 'Bác sĩ chuyên khoa Răng hàm mặt với 10 năm kinh nghiệm. Chuyên điều trị các bệnh lý răng miệng, nhổ răng khôn, chỉnh nha, trồng răng implant.',
+                services: ['Khám răng tổng quát', 'Nhổ răng khôn', 'Trám răng', 'Cạo vôi răng', 'Tẩy trắng răng'],
+                available: ['Thứ 2, 3, 5: Sáng và Chiều', 'Thứ 4, 6: Sáng']
+            },
+            'dr-pham-thi-d': {
+                name: 'BS. Phạm Thị Nga',
+                specialty: 'Da liễu',
+                experience: '8 năm',
+                education: 'Thạc sĩ Da liễu, Đại học Y Dược TP.HCM',
+                description: 'Chuyên gia da liễu thẩm mỹ với 8 năm kinh nghiệm, từng đào tạo tại Hàn Quốc. Chuyên điều trị mụn, nám, tàn nhang, và các bệnh lý về da.',
+                services: ['Khám da liễu', 'Điều trị mụn', 'Trị nám', 'Chăm sóc da', 'Tiêm filler, botox'],
+                available: ['Thứ 2, 4, 6: Chiều', 'Thứ 3, 5: Sáng']
+            }
+        };
+        
+        // Show doctor detail modal
+        function showDoctorDetail(doctorId) {
+            const doctor = doctorDetails[doctorId];
+            
+            document.getElementById('doctorDetailContent').innerHTML = `
+                <div style="display: flex; gap: 20px; margin-bottom: 30px;">
+                    <div style="width: 120px; height: 120px; border-radius: 50%; background-color: #ddd; flex-shrink: 0;"></div>
+                    <div>
+                        <h2 style="margin-bottom: 5px;">${doctor.name}</h2>
+                        <div style="color: var(--primary-color); font-weight: 500; margin-bottom: 10px;">${doctor.specialty}</div>
+                        <div><strong>Kinh nghiệm:</strong> ${doctor.experience}</div>
+                        <div><strong>Học vấn:</strong> ${doctor.education}</div>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 25px;">
+                    <h3 style="margin-bottom: 10px;">Giới thiệu</h3>
+                    <p>${doctor.description}</p>
+                </div>
+                
+                <div style="margin-bottom: 25px;">
+                    <h3 style="margin-bottom: 10px;">Dịch vụ cung cấp</h3>
+                    <ul style="padding-left: 20px;">
+                        ${doctor.services.map(service => `<li>• ${service}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div style="margin-bottom: 25px;">
+                    <h3 style="margin-bottom: 10px;">Lịch làm việc</h3>
+                    <ul style="padding-left: 20px;">
+                        ${doctor.available.map(slot => `<li>• ${slot}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <button class="btn" onclick="bookWithDoctor('${doctorId}')">Đặt lịch với bác sĩ này</button>
+            `;
+            
+            document.getElementById('doctorModal').style.display = 'flex';
+        }
+        
+        // Book with specific doctor
+        function bookWithDoctor(doctorId) {
+            const doctorSelect = document.getElementById('doctor');
+            for (let i = 0; i < doctorSelect.options.length; i++) {
+                if (doctorSelect.options[i].value === doctorId) {
+                    doctorSelect.selectedIndex = i;
+                    break;
+                }
+            }
+            
+            closeDoctorModal();
+            
+            // Scroll to booking form
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Close doctor modal
+        function closeDoctorModal() {
+            document.getElementById('doctorModal').style.display = 'none';
+        }
+        
+        // Close success modal
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('doctorModal')) {
+                closeDoctorModal();
+            }
+            if (e.target === document.getElementById('successModal')) {
+                closeSuccessModal();
+            }
+        });
+    </script>
+</body>
+</html>
