@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý lịch hẹn của tôi - MediCare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2a9d8f;
+            --primary-dark: #1a7d72;
+            --primary-light: #7ad4c8;
+            --secondary-color: #e76f51;
+            --accent-color: #f4a261;
+            --light-color: #f8f9fa;
+            --dark-color: #264653;
+            --gray-color: #6c757d;
+            --light-gray: #e9ecef;
+            --success-color: #2a9d8f;
+            --warning-color: #e9c46a;
+            --danger-color: #e76f51;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.12);
+            --border-radius: 15px;
+            --border-radius-sm: 8px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--dark-color);
+            line-height: 1.7;
+            background-color: #fefefe;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 15px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline::before {
+            background: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+        }
+
+        .btn-danger::before {
+            background: linear-gradient(135deg, #c82333, #dc3545);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745, #218838);
+        }
+
+        .btn-success::before {
+            background: linear-gradient(135deg, #218838, #28a745);
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            font-size: 32px;
+            color: var(--secondary-color);
+        }
+
+        .logo-text span {
+            color: var(--dark-color);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 35px;
+        }
+
+        nav a {
+            font-weight: 600;
+            font-size: 16px;
+            padding: 8px 0;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            position: relative;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+
+        .user-menu:hover {
+            background-color: rgba(42, 157, 143, 0.1);
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            background-color: white;
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius-sm);
+            width: 220px;
+            padding: 10px 0;
+            display: none;
+            z-index: 100;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: var(--transition);
+        }
+
+        .user-menu:hover .user-dropdown {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            transition: var(--transition);
+        }
+
+        .user-dropdown a:hover {
+            background-color: rgba(42, 157, 143, 0.08);
+            color: var(--primary-color);
+            padding-left: 25px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            padding: 120px 0 60px;
+            min-height: calc(100vh - 200px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px 0;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .user-profile-sidebar {
+            padding: 0 25px 25px;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .sidebar-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 auto 15px;
+        }
+
+        .sidebar-user-info h4 {
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+
+        .sidebar-user-info p {
+            color: var(--gray-color);
+            font-size: 14px;
+        }
+
+        .sidebar-menu {
+            padding: 0 15px;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            border-radius: var(--border-radius-sm);
+            transition: var(--transition);
+            color: var(--dark-color);
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: linear-gradient(135deg, rgba(42, 157, 143, 0.1), rgba(42, 157, 143, 0.05));
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .sidebar-menu a.active {
+            border-left: 4px solid var(--primary-color);
+            font-weight: 600;
+        }
+
+        .sidebar-menu i {
+            width: 20px;
+            font-size: 18px;
+        }
+
+        /* Main Content */
+        .main-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .page-header h2 {
+            font-size: 32px;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-header h2 i {
+            color: var(--primary-color);
+        }
+
+        /* Stats Cards */
+        .appointments-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .stat-icon.total { background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); }
+        .stat-icon.upcoming { background: linear-gradient(135deg, #17a2b8, #138496); }
+        .stat-icon.completed { background: linear-gradient(135deg, #28a745, #218838); }
+        .stat-icon.cancelled { background: linear-gradient(135deg, #dc3545, #c82333); }
+
+        .stat-info h3 {
+            font-size: 32px;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+
+        .stat-info p {
+            color: var(--gray-color);
+            font-size: 14px;
+        }
+
+        /* Filters */
+        .filters-section {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid var(--light-gray);
+        }
+
+        .filters-section h4 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .filter-group {
+            margin-bottom: 15px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .filter-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius-sm);
+            background-color: white;
+            transition: var(--transition);
+        }
+
+        .filter-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.2);
+            outline: none;
+        }
+
+        /* Appointments Tabs */
+        .appointments-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--gray-color);
+            position: relative;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-count {
+            display: inline-block;
+            padding: 2px 8px;
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+
+        .tab-btn.active .tab-count {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Appointments List */
+        .appointments-list {
+            min-height: 400px;
+        }
+
+        .appointment-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .appointment-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--primary-light);
+        }
+
+        .appointment-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: var(--primary-color);
+            border-radius: var(--border-radius) 0 0 var(--border-radius);
+        }
+
+        .appointment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .appointment-id {
+            font-weight: 600;
+            color: var(--dark-color);
+            font-size: 18px;
+        }
+
+        .appointment-status {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-pending { background-color: #fff3cd; color: #856404; }
+        .status-confirmed { background-color: #d4edda; color: #155724; }
+        .status-completed { background-color: #d1ecf1; color: #0c5460; }
+        .status-cancelled { background-color: #f8d7da; color: #721c24; }
+
+        .appointment-body {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .appointment-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .info-label {
+            font-weight: 500;
+            color: var(--gray-color);
+            font-size: 14px;
+        }
+
+        .info-value {
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        .appointment-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-color);
+        }
+
+        .empty-state i {
+            font-size: 60px;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        /* Calendar Widget */
+        .calendar-widget {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+            border: 1px solid var(--light-gray);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-top: 20px;
+        }
+
+        .calendar-day {
+            padding: 12px 5px;
+            text-align: center;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calendar-day:hover {
+            background-color: rgba(42, 157, 143, 0.1);
+        }
+
+        .calendar-day.has-appointment {
+            background-color: rgba(42, 157, 143, 0.2);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .calendar-day.today {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .calendar-day-header {
+            font-weight: 600;
+            padding: 10px;
+            text-align: center;
+            color: var(--gray-color);
+            font-size: 14px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.4s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--gray-color);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            background-color: var(--light-gray);
+            color: var(--danger-color);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark-color), #1a2d3a);
+            color: white;
+            padding: 60px 0 30px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 15px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .sidebar {
+                position: static;
+                display: none;
+            }
+            
+            .sidebar.active {
+                display: block;
+            }
+            
+            .mobile-sidebar-toggle {
+                display: block !important;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+                padding: 30px;
+                display: none;
+                z-index: 999;
+                border-radius: 0 0 var(--border-radius) var(--border-radius);
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav a {
+                display: block;
+                padding: 12px 0;
+                font-size: 18px;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .appointment-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .appointment-actions {
+                flex-direction: column;
+            }
+            
+            .appointment-actions .btn {
+                width: 100%;
+            }
+            
+            .appointments-tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+            
+            .tab-btn {
+                white-space: nowrap;
+            }
+        }
+
+        .mobile-sidebar-toggle {
+            display: none;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        /* Animation */
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Status Colors */
+        .appointment-item.status-pending-item::before { background-color: #ffc107; }
+        .appointment-item.status-confirmed-item::before { background-color: #28a745; }
+        .appointment-item.status-completed-item::before { background-color: #17a2b8; }
+        .appointment-item.status-cancelled-item::before { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                <div class="logo-text">Medi<span>Care</span></div>
+            </div>
+            
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="services.html">Dịch vụ</a></li>
+                    <li><a href="doctors.html">Bác sĩ</a></li>
+                    <li><a href="appointments.html" class="active">Lịch hẹn</a></li>
+                    <li><a href="about.html">Giới thiệu</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-menu">
+                <div class="user-avatar">NT</div>
+                <span>Nguyễn Tuấn</span>
+                <div class="user-dropdown">
+                    <a href="appointments.html"><i class="fas fa-calendar-alt"></i> Lịch hẹn của tôi</a>
+                    <a href="profile.html"><i class="fas fa-user"></i> Hồ sơ cá nhân</a>
+                    <a href="medical-history.html"><i class="fas fa-file-medical"></i> Hồ sơ bệnh án</a>
+                    <a href="billing.html"><i class="fas fa-credit-card"></i> Thanh toán</a>
+                    <a href="index.html"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard -->
+    <div class="container dashboard-container">
+        <!-- Mobile Sidebar Toggle -->
+        <button class="mobile-sidebar-toggle" id="sidebarToggle">
+            <i class="fas fa-bars"></i> Menu Quản Lý
+        </button>
+
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="user-profile-sidebar">
+                <div class="sidebar-avatar">NT</div>
+                <div class="sidebar-user-info">
+                    <h4>Nguyễn Văn Tuấn</h4>
+                    <p>Mã bệnh nhân: BN-2023-001234</p>
+                    <p><i class="fas fa-envelope"></i> tuan.nguyen@example.com</p>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li><a href="appointments.html" class="active"><i class="fas fa-calendar-alt"></i> Lịch hẹn của tôi</a></li>
+                <li><a href="profile.html"><i class="fas fa-user"></i> Hồ sơ cá nhân</a></li>
+                <li><a href="medical-history.html"><i class="fas fa-file-medical"></i> Hồ sơ bệnh án</a></li>
+                <li><a href="medical-records.html"><i class="fas fa-file-medical-alt"></i> Kết quả xét nghiệm</a></li>
+                <li><a href="billing.html"><i class="fas fa-credit-card"></i> Hóa đơn & Thanh toán</a></li>
+                <li><a href="prescriptions.html"><i class="fas fa-prescription"></i> Đơn thuốc</a></li>
+                <li><a href="favorite-doctors.html"><i class="fas fa-heart"></i> Bác sĩ yêu thích</a></li>
+                <li><a href="notifications.html"><i class="fas fa-bell"></i> Thông báo</a></li>
+                <li><a href="settings.html"><i class="fas fa-cog"></i> Cài đặt</a></li>
+            </ul>
+            
+            <div style="padding: 20px; margin-top: 30px; background: linear-gradient(135deg, rgba(42, 157, 143, 0.1), rgba(42, 157, 143, 0.05)); border-radius: var(--border-radius-sm);">
+                <h4 style="margin-bottom: 10px; font-size: 16px;">Cần hỗ trợ?</h4>
+                <p style="font-size: 14px; color: var(--gray-color); margin-bottom: 15px;">Liên hệ với chúng tôi nếu bạn cần hỗ trợ</p>
+                <a href="tel:02812345678" class="btn" style="width: 100%; padding: 10px;">
+                    <i class="fas fa-phone"></i> Gọi ngay: (028) 1234 5678
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h2><i class="fas fa-calendar-alt"></i> Quản lý lịch hẹn</h2>
+                <a href="index.html#booking" class="btn">
+                    <i class="fas fa-plus"></i> Đặt lịch mới
+                </a>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="appointments-stats">
+                <div class="stat-card">
+                    <div class="stat-icon total"><i class="fas fa-calendar"></i></div>
+                    <div class="stat-info">
+                        <h3 id="totalAppointments">8</h3>
+                        <p>Tổng số lịch hẹn</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon upcoming"><i class="fas fa-clock"></i></div>
+                    <div class="stat-info">
+                        <h3 id="upcomingAppointments">2</h3>
+                        <p>Sắp tới</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon completed"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info">
+                        <h3 id="completedAppointments">5</h3>
+                        <p>Đã hoàn thành</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon cancelled"><i class="fas fa-times-circle"></i></div>
+                    <div class="stat-info">
+                        <h3 id="cancelledAppointments">1</h3>
+                        <p>Đã hủy</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-section">
+                <h4><i class="fas fa-filter"></i> Lọc lịch hẹn</h4>
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label for="filterStatus">Trạng thái</label>
+                        <select id="filterStatus" class="filter-control">
+                            <option value="all">Tất cả trạng thái</option>
+                            <option value="pending">Chờ xác nhận</option>
+                            <option value="confirmed">Đã xác nhận</option>
+                            <option value="completed">Đã hoàn thành</option>
+                            <option value="cancelled">Đã hủy</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterDoctor">Bác sĩ</label>
+                        <select id="filterDoctor" class="filter-control">
+                            <option value="all">Tất cả bác sĩ</option>
+                            <option value="dr-le-van-a">BS. Lê Văn A</option>
+                            <option value="dr-tran-thi-b">BS. Trần Thị B</option>
+                            <option value="dr-nguyen-van-c">BS. Nguyễn Văn C</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterDate">Khoảng thời gian</label>
+                        <select id="filterDate" class="filter-control">
+                            <option value="all">Tất cả thời gian</option>
+                            <option value="today">Hôm nay</option>
+                            <option value="week">Tuần này</option>
+                            <option value="month">Tháng này</option>
+                            <option value="upcoming">Sắp tới</option>
+                            <option value="past">Đã qua</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button id="applyFilters" class="btn">
+                        <i class="fas fa-search"></i> Áp dụng bộ lọc
+                    </button>
+                    <button id="resetFilters" class="btn btn-outline">
+                        <i class="fas fa-redo"></i> Đặt lại
+                    </button>
+                </div>
+            </div>
+
+            <!-- Appointments Tabs -->
+            <div class="appointments-tabs">
+                <button class="tab-btn active" data-tab="all">Tất cả <span class="tab-count">8</span></button>
+                <button class="tab-btn" data-tab="upcoming">Sắp tới <span class="tab-count">2</span></button>
+                <button class="tab-btn" data-tab="pending">Chờ xác nhận <span class="tab-count">1</span></button>
+                <button class="tab-btn" data-tab="confirmed">Đã xác nhận <span class="tab-count">1</span></button>
+                <button class="tab-btn" data-tab="completed">Đã hoàn thành <span class="tab-count">5</span></button>
+                <button class="tab-btn" data-tab="cancelled">Đã hủy <span class="tab-count">1</span></button>
+            </div>
+
+            <!-- Appointments List -->
+            <div class="appointments-list">
+                <!-- Appointment 1: Upcoming & Confirmed -->
+                <div class="appointment-item status-confirmed-item fade-in" data-status="confirmed" data-date="2023-12-15" data-doctor="dr-le-van-a">
+                    <div class="appointment-header">
+                        <div class="appointment-id">#APT00123</div>
+                        <span class="appointment-status status-confirmed">Đã xác nhận</span>
+                    </div>
+                    
+                    <div class="appointment-body">
+                        <div class="appointment-info">
+                            <span class="info-label">Bác sĩ</span>
+                            <span class="info-value">BS. Lê Văn A - Tim mạch</span>
+                        </div>
+                        
+                        <div class="appointment
